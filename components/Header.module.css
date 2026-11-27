@@ -104,7 +104,13 @@
 
 .right {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
+}
+
+.right :global(.language-picker) {
+  flex: 0 0 auto;
 }
 
 /* Compact side menu */
@@ -165,6 +171,7 @@
 @media (max-width: 860px) {
   .header {
     padding: 0 18px;
+    gap: 8px;
   }
   .links {
     display: none;
@@ -183,7 +190,27 @@
     padding: 0 16px;
     font-size: 14px;
   }
+  .right {
+    gap: 8px;
+  }
+  .right :global(.language-picker select) {
+    width: 76px;
+    min-height: 40px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .right :global(.language-status) {
+    display: none;
+  }
   .menu {
     padding: 18px 22px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .right :global(.btn) {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
   }
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
+import TranslateWidget from "@/components/TranslateWidget";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -70,6 +71,7 @@ export default function Header() {
         </Link>
 
         <div className={styles.right}>
+          <TranslateWidget />
           <a href={bookHref} className="btn">
             Get Opening Updates
           </a>

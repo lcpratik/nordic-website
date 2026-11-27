@@ -355,6 +355,37 @@ html.lenis {
   border-color: var(--ink);
 }
 
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.language-picker select {
+  max-width: 132px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+}
+.language-picker select option {
+  color: var(--ink);
+  background: var(--cream);
+}
+.language-status {
+  position: absolute;
+  top: calc(var(--header-h) + 8px);
+  right: 24px;
+  padding: 6px 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 12px;
+  box-shadow: 0 1px 5px #0002;
+}
+
 /* ---------- home: dark "book direct" block ---------- */
 
 .book-direct {

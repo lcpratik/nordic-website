@@ -42,6 +42,12 @@ The "Notify me" signups and the Contact form post to `/api/contact`.
 - Without setup, submissions are printed in the server log only.
 - To receive them by email, create a free account at resend.com, copy `.env.example` to `.env.local` and fill in `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. On Vercel, add the same values under Project Settings → Environment Variables.
 
+## Website translations
+
+The language picker in the header translates page text through Google Cloud Translation. English remains the default, and a visitor's language choice is remembered in their browser. Translations are cached in that browser to avoid repeat requests for the same text.
+
+To enable translations, create a Google Cloud project, enable Cloud Translation, create an API key, and set `GOOGLE_TRANSLATE_API_KEY` in `.env.local` and in the deployment environment. Keep the key server-side; the `/api/translate` route does not expose it to visitors. Google currently includes the first 500,000 translated characters each month at no charge; usage beyond that is billed. Configure a quota in Google Cloud if you need a hard usage limit. Translation is provided automatically and may not preserve every nuance.
+
 ## Put it online (free)
 
 1. Push this folder to a GitHub repository.
