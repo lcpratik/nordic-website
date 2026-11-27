@@ -360,16 +360,50 @@ html.lenis {
   align-items: center;
   gap: 8px;
 }
+/* A pill that matches .btn: same height, radius and type, with our own chevron in place of the browser's. */
+.language-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.language-select::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 .language-picker select {
-  max-width: 132px;
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 170px;
   min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid currentColor;
+  padding: 0 38px 0 20px;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   border-radius: 999px;
   color: inherit;
   background: transparent;
-  font-size: 13px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.language-picker select:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.language-picker select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .language-picker select option {
   color: var(--ink);
@@ -635,7 +669,7 @@ html.lenis {
 @keyframes nordicRise {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -648,23 +682,23 @@ html.motion .reveal:not(.reveal-group):not(.reveal-wrapper):not(.is-in) {
   opacity: 0;
 }
 html.motion .reveal:not(.reveal-group):not(.reveal-wrapper).is-in {
-  animation: nordicRise 0.85s var(--ease-out) backwards;
+  animation: nordicRise 0.55s var(--ease-out) backwards;
 }
 
-/* D. Groups: each child enters 120ms after the one before it */
+/* D. Groups: each child enters 60ms after the one before it */
 html.motion .reveal-group:not(.is-in) > * {
   opacity: 0;
 }
 html.motion .reveal-group.is-in > * {
-  animation: nordicRise 0.85s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 120ms);
+  animation: nordicRise 0.55s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 /* B. Photos: revealed through a mask from the top, with a slow zoom out */
 html.motion .ph,
 html.motion [data-media] {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1);
 }
 html.motion .ph.is-in,
 html.motion [data-media].is-in {
@@ -681,7 +715,7 @@ html.motion [data-media].is-in {
 }
 html.motion [data-media] img {
   scale: 1.2;
-  transition: scale 1.6s var(--ease-out);
+  transition: scale 1s var(--ease-out);
 }
 html.motion [data-media].is-in img {
   scale: 1.1;

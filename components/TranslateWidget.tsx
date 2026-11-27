@@ -30,6 +30,8 @@ export default function TranslateWidget() {
   const [message, setMessage] = useState("");
   const originals = useRef<OriginalText[]>([]);
   const originalByNode = useRef(new WeakMap<Text, string>());
+  // The translated text this widget last wrote into each node, to tell its own writes from the page's.
+  const written = useRef(new WeakMap<Text, string>());
   const selectedLanguage = useRef("en");
   const generation = useRef(0);
 
@@ -63,7 +65,9 @@ export default function TranslateWidget() {
     const restore = () => {
       originals.current = originals.current.filter(({ node, original }) => {
         if (!node.isConnected) return false;
-        node.data = original;
+        // The page may have changed this text since it was first seen; restore its latest English.
+        node.data = originalByNode.current.get(node) ?? original;
+        written.current.delete(node);
         return true;
       });
     };
@@ -121,7 +125,10 @@ export default function TranslateWidget() {
         }
         if (runId !== generation.current) return;
         batch.forEach(({ node }, index) => {
-          if (node.isConnected && typeof translated[index] === "string") node.data = translated[index]!;
+          if (node.isConnected && typeof translated[index] === "string") {
+            node.data = translated[index]!;
+            written.current.set(node, node.data);
+          }
         });
       }
       if (runId === generation.current) setMessage("");
@@ -144,8 +151,17 @@ export default function TranslateWidget() {
     collect();
     const observer = new MutationObserver((records) => {
       const added = records.flatMap((record) => Array.from(record.addedNodes));
-      if (!added.length) return;
       const nodes: Text[] = [];
+      // Text the page rewrote in place (for example React state updates): take it as the new English.
+      for (const record of records) {
+        if (record.type !== "characterData" || !(record.target instanceof Text)) continue;
+        const text = record.target;
+        if (!originalByNode.current.has(text) || written.current.get(text) === text.data) continue;
+        if (!text.data.trim() || nodes.includes(text)) continue;
+        originalByNode.current.set(text, text.data);
+        written.current.delete(text);
+        nodes.push(text);
+      }
       const accept = (node: Node) => {
         if (node.nodeType === Node.TEXT_NODE) {
           const text = node as Text;
@@ -162,7 +178,7 @@ export default function TranslateWidget() {
       added.forEach(accept);
       if (nodes.length && selectedLanguage.current !== "en") void translateNodes(nodes);
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
     return () => {
       observer.disconnect();
       if (generation.current === runId) generation.current++;
@@ -172,6 +188,7 @@ export default function TranslateWidget() {
   return (
     <div data-translate-ignore className="language-picker">
       <label className="sr-only" htmlFor="site-language">Read this site in</label>
+      <span className="language-select">
       <select
         id="site-language"
         aria-label="Read this site in another language"
@@ -184,6 +201,7 @@ export default function TranslateWidget() {
       >
         {availableLanguages.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
       </select>
+      </span>
       {message && <span className="language-status" role="status">{message}</span>}
     </div>
   );

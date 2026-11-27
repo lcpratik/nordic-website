@@ -65,7 +65,7 @@ export default function Header() {
         </div>
 
         <Link href="/" className={styles.brand} aria-label={`${site.name}, home`}>
-          <span className={styles.wordmark}>NORDIC</span>
+          <span className={styles.wordmark} translate="no">NORDIC</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/mark.png" alt="" className={styles.mark} />
         </Link>

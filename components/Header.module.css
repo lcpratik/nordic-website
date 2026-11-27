@@ -194,10 +194,13 @@
     gap: 8px;
   }
   .right :global(.language-picker select) {
-    width: 76px;
+    width: 92px;
     min-height: 40px;
-    padding: 0 4px;
-    font-size: 12px;
+    padding: 0 26px 0 12px;
+    font-size: 13px;
+  }
+  .right :global(.language-select)::after {
+    right: 11px;
   }
   .right :global(.language-status) {
     display: none;

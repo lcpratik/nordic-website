@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </div>
       <div className={`container ${styles.bottom}`}>
-        <span>© {site.name} {new Date().getFullYear()}</span>
+        <span>© <span translate="no">{site.name}</span> {new Date().getFullYear()}</span>
         <span className={styles.social}>
           <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>

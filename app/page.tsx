@@ -39,7 +39,7 @@ export default function HomePage() {
       <section className="container reveal" style={{ maxWidth: 860, paddingBottom: 48 }}>
         <div className="stack center" style={{ gap: 18 }}>
           <h1 className="kicker" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.08em", fontSize: 12, color: "var(--ink)" }}>
-            Nordic Rooms &amp; Apartments, Thamel, Kathmandu
+            <span translate="no">Nordic Rooms &amp; Apartments</span>, Thamel, Kathmandu
           </h1>
           <h2 className="h2">Slow down in the middle of everything</h2>
           <p className="lead" style={{ maxWidth: 600 }}>

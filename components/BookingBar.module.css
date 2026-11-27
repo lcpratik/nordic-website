@@ -51,6 +51,10 @@
 .fieldBox label {
   font-size: 11px;
   color: var(--terracotta-text);
+  /* Translated labels can be much longer than the English: keep them to one line. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .fieldBox input,
 .fieldBox select {
@@ -72,6 +76,25 @@
   min-height: 40px;
   padding: 0 22px;
   font-size: 14px;
+}
+
+/* Desktop: one row in every language. The fields share what the button leaves; the button never wraps. */
+@media (min-width: 861px) {
+  .bar {
+    flex-wrap: nowrap;
+  }
+  .cell {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .fieldBox input,
+  .fieldBox select {
+    text-overflow: ellipsis;
+  }
+  .cta {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
 }
 
 .card {
