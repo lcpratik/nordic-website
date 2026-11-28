@@ -60,8 +60,9 @@ export default function ScrollEffects() {
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
-      images.forEach((img) => {
-        const box = (img.parentElement as HTMLElement).getBoundingClientRect();
+      const boxes = images.map((img) => (img.parentElement as HTMLElement).getBoundingClientRect());
+      images.forEach((img, i) => {
+        const box = boxes[i];
         if (box.bottom < 0 || box.top > vh) return;
         const p = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / (vh / 2 + box.height / 2)));
         img.style.transform = `translate3d(0, ${(-p * AMOUNT).toFixed(2)}%, 0)`;

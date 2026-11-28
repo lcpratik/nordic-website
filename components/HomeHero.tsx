@@ -26,7 +26,16 @@ export default function HomeHero() {
       if (!section || !stage) return;
       const travel = 600;
       const p = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / travel));
+      // Scale the film so the visible square shows what a square box of that size would show (object-fit: cover).
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const final = Math.min(parseFloat(getComputedStyle(stage).getPropertyValue("--final")) || 345, W, H);
+      const w = final + (W - final) * (1 - p);
+      const h = final + (H - final) * (1 - p);
+      const ratio = 16 / 9;
+      const cover = (bw: number, bh: number) => Math.max(bw / ratio, bh);
       stage.style.setProperty("--p", p.toFixed(4));
+      stage.style.setProperty("--s", (cover(w, h) / cover(W, H)).toFixed(4));
       setFaded(p > 0.4);
     };
     const onScroll = () => {
