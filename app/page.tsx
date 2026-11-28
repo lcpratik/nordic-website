@@ -41,7 +41,7 @@ export default function HomePage() {
           <h1 className="kicker" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.08em", fontSize: 12, color: "var(--ink)" }}>
             <span translate="no">Nordic Rooms &amp; Apartments</span>, Thamel, Kathmandu
           </h1>
-          <h2 className="h2">A quiet place in the heart of Thamel</h2>
+          <h2 className="h2">A serene retreat in the heart of Thamel</h2>
           <p className="lead" style={{ maxWidth: 600 }}>
             Outside, Thamel is busy and full of life. Inside, it is calm. Simple rooms with natural wood and soft light, for a good
             rest before the mountains or a longer stay.
