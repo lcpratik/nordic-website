@@ -28,6 +28,38 @@ export default function TranslateWidget() {
   const [language, setLanguage] = useState("en");
   const [availableLanguages, setAvailableLanguages] = useState<readonly (readonly [string, string])[]>(languages);
   const [message, setMessage] = useState("");
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Menu: focus the search on open, close on outside click or Escape, keep the highlighted language in view.
+  useEffect(() => {
+    if (!open) return;
+    setQuery("");
+    setActive(Math.max(0, availableLanguages.findIndex(([code]) => code === selectedLanguage.current)));
+    searchRef.current?.focus();
+    const onPointer = (event: PointerEvent) => {
+      if (!pickerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); buttonRef.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    listRef.current?.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+  }, [active]);
   const originals = useRef<OriginalText[]>([]);
   const originalByNode = useRef(new WeakMap<Text, string>());
   // The translated text this widget last wrote into each node, to tell its own writes from the page's.
@@ -162,15 +194,18 @@ export default function TranslateWidget() {
         written.current.delete(text);
         nodes.push(text);
       }
+      const skip = "script,style,noscript,textarea,input,select,option,[translate=\"no\"],[data-translate-ignore]";
       const accept = (node: Node) => {
         if (node.nodeType === Node.TEXT_NODE) {
           const text = node as Text;
+          if (text.parentElement?.closest(skip)) return;
           if (text.data.trim() && !originalByNode.current.has(text)) nodes.push(text);
-        } else if (node instanceof Element && !node.matches("script,style,noscript,textarea,input,select,option,[translate=\"no\"],[data-translate-ignore]")) {
+        } else if (node instanceof Element && !node.closest(skip)) {
           const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
           let text: Node | null;
           while ((text = walker.nextNode())) {
             const textNode = text as Text;
+            if (textNode.parentElement?.closest(skip)) continue;
             if (textNode.data.trim() && !originalByNode.current.has(textNode)) nodes.push(textNode);
           }
         }
@@ -185,23 +220,62 @@ export default function TranslateWidget() {
     };
   }, [language]);
 
+  const choose = (code: string) => {
+    window.localStorage.setItem("nordic-language", code);
+    setLanguage(code);
+    setOpen(false);
+    buttonRef.current?.focus();
+  };
+  const currentName = availableLanguages.find(([code]) => code === language)?.[1] ?? "English";
+  const search = query.trim().toLowerCase();
+  const shown = search ? availableLanguages.filter(([, name]) => name.toLowerCase().includes(search)) : availableLanguages;
+
   return (
-    <div data-translate-ignore className="language-picker">
-      <label className="sr-only" htmlFor="site-language">Read this site in</label>
-      <span className="language-select">
-      <select
-        id="site-language"
-        aria-label="Read this site in another language"
-        value={language}
-        onChange={(event) => {
-          const next = event.target.value;
-          window.localStorage.setItem("nordic-language", next);
-          setLanguage(next);
-        }}
+    <div data-translate-ignore className="language-picker" ref={pickerRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="language-button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Language: ${currentName}. Change language`}
+        onClick={() => setOpen((value) => !value)}
       >
-        {availableLanguages.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
-      </select>
-      </span>
+        <span className="language-current">{currentName}</span>
+      </button>
+      {open && (
+        <div className="language-menu" data-lenis-prevent>
+          <input
+            ref={searchRef}
+            className="language-search"
+            type="search"
+            placeholder="Search languages"
+            aria-label="Search languages"
+            value={query}
+            onChange={(event) => { setQuery(event.target.value); setActive(0); }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown") { event.preventDefault(); setActive((i) => Math.min(i + 1, shown.length - 1)); }
+              else if (event.key === "ArrowUp") { event.preventDefault(); setActive((i) => Math.max(i - 1, 0)); }
+              else if (event.key === "Enter" && shown[active]) { event.preventDefault(); choose(shown[active][0]); }
+            }}
+          />
+          <ul className="language-list" role="listbox" aria-label="Languages" ref={listRef}>
+            {shown.map(([code, name], index) => (
+              <li
+                key={code}
+                role="option"
+                aria-selected={code === language}
+                className={`language-option${index === active ? " is-active" : ""}`}
+                onMouseEnter={() => setActive(index)}
+                onClick={() => choose(code)}
+              >
+                {name}
+              </li>
+            ))}
+            {!shown.length && <li className="language-empty">No language found</li>}
+          </ul>
+        </div>
+      )}
       {message && <span className="language-status" role="status">{message}</span>}
     </div>
   );

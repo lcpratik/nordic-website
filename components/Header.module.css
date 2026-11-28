@@ -193,14 +193,14 @@
   .right {
     gap: 8px;
   }
-  .right :global(.language-picker select) {
-    width: 92px;
+  .right :global(.language-button) {
+    max-width: 104px;
     min-height: 40px;
-    padding: 0 26px 0 12px;
+    padding: 0 28px 0 14px;
     font-size: 13px;
   }
-  .right :global(.language-select)::after {
-    right: 11px;
+  .right :global(.language-button)::after {
+    right: 12px;
   }
   .right :global(.language-status) {
     display: none;

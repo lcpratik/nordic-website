@@ -360,27 +360,14 @@ html.lenis {
   align-items: center;
   gap: 8px;
 }
-/* A pill that matches .btn: same height, radius and type, with our own chevron in place of the browser's. */
-.language-select {
+/* Language menu: a pill that matches .btn, opening a cream panel in the site's own style. */
+.language-picker {
+  position: relative;
+}
+.language-button {
   position: relative;
   display: inline-flex;
   align-items: center;
-}
-.language-select::after {
-  content: "";
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-.language-picker select {
-  appearance: none;
-  -webkit-appearance: none;
   max-width: 170px;
   min-height: 40px;
   padding: 0 38px 0 20px;
@@ -390,29 +377,127 @@ html.lenis {
   background: transparent;
   font: inherit;
   font-size: 14px;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.language-picker select:hover {
+.language-button::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.language-button[aria-expanded="true"]::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+.language-button:hover {
   border-color: currentColor;
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
-.language-picker select:focus-visible {
+.language-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-.language-picker select option {
-  color: var(--ink);
+.language-current {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.language-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  width: min(280px, calc(100vw - 24px));
+  padding: 10px;
   background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(20, 16, 12, 0.22);
+  animation: languageMenuIn 0.18s var(--ease-out, ease-out);
+}
+@keyframes languageMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.language-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.language-search:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.language-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.language-option,
+.language-empty {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.language-option {
+  position: relative;
+  cursor: pointer;
+}
+.language-option.is-active {
+  background: var(--sand);
+}
+.language-option[aria-selected="true"] {
+  color: var(--terracotta-text);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.language-option[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 5px;
+  height: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-65%) rotate(45deg);
+}
+.language-empty {
+  color: var(--muted);
+}
+
+/* Wide letter spacing breaks joined letters in scripts like Devanagari, Arabic and Thai: turn it off there.
+   The brand name is never translated, so it keeps its spacing. */
+html:is(:lang(ne), :lang(hi), :lang(mr), :lang(sa), :lang(bn), :lang(as), :lang(gu), :lang(pa), :lang(or), :lang(ta),
+  :lang(te), :lang(kn), :lang(ml), :lang(si), :lang(th), :lang(lo), :lang(km), :lang(my), :lang(bo), :lang(dz),
+  :lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ug), :lang(he), :lang(yi))
+  body :not([translate="no"]) {
+  letter-spacing: normal !important;
 }
 .language-status {
   position: absolute;
-  top: calc(var(--header-h) + 8px);
-  right: 24px;
+  top: calc(100% + 10px);
+  right: 0;
+  white-space: nowrap;
   padding: 6px 10px;
   background: var(--cream);
   color: var(--ink);
