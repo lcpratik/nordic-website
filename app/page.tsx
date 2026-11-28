@@ -41,12 +41,11 @@ export default function HomePage() {
           <h1 className="kicker" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.08em", fontSize: 12, color: "var(--ink)" }}>
             <span translate="no">Nordic Rooms &amp; Apartments</span>, Thamel, Kathmandu
           </h1>
-          <h2 className="h2">Slow down in the middle of everything</h2>
+          <h2 className="h2">A quiet place in the heart of Thamel</h2>
           <p className="lead" style={{ maxWidth: 600 }}>
-            Outside, Thamel hums with life. Inside, it is quiet. Natural wood, soft light and simple rooms, made for resting before
-            the mountains or staying a little longer.
+            Outside, Thamel is busy and full of life. Inside, it is calm. Simple rooms with natural wood and soft light, for a good
+            rest before the mountains or a longer stay.
           </p>
-          <p className="lead">Calm outside, quiet inside.</p>
         </div>
       </section>
 
@@ -68,7 +67,7 @@ export default function HomePage() {
             <p className="kicker">Sleep</p>
             <h2 className="h2">Rest before the mountains</h2>
             <p className="body">
-              Calm Scandi-style rooms and apartments. Simple, warm and made for resting, whether you stay a night or a month.
+              Calm rooms and apartments in a simple Nordic style. Warm and comfortable, whether you stay a night or a month.
             </p>
             <div style={{ marginTop: 10 }}>
               <Button href="/stay" variant="outline">Learn More</Button>
@@ -133,9 +132,9 @@ export default function HomePage() {
         <div className="book-direct reveal" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
           <div className="stack" style={{ padding: "clamp(32px, 5vw, 56px)", gap: 14, justifyContent: "center" }}>
             <p className="kicker">Opening {site.opening}</p>
-            <h2 className="h2" style={{ fontSize: "clamp(28px, 3vw, 34px)" }}>The best way to stay is straight with us</h2>
+            <h2 className="h2" style={{ fontSize: "clamp(28px, 3vw, 34px)" }}>Book directly with us</h2>
             <p className="body" style={{ fontSize: 15 }}>
-              Direct booking opens before we welcome our first guests in {site.opening}. Be the first to know.
+              Booking opens before our first guests arrive in {site.opening}. Leave your email and we will let you know.
             </p>
             <div style={{ marginTop: 6 }}>
               <NotifyForm source="home-book-direct" buttonText="Get Notified" />

@@ -85,7 +85,7 @@ export default function ContactPage() {
           },
           { kicker: "Explore", title: "Thamel", tagline: "The city at your door", text: "Temples, markets, cafes and trekking shops, all close by.", actions: <Button href="/thamel" variant="outline" small>Discover Thamel</Button> },
           ...(hasInstagram
-            ? [{ kicker: "Social", title: "Follow along", tagline: "The house, as it is built", text: "Behind the scenes on our way to opening day.", actions: <Button href={site.social.instagram} variant="outline" small>Follow on Instagram</Button> }]
+            ? [{ kicker: "Social", title: "Follow along", tagline: "Watch the house take shape", text: "Behind the scenes on our way to opening day.", actions: <Button href={site.social.instagram} variant="outline" small>Follow on Instagram</Button> }]
             : []),
         ]}
       />

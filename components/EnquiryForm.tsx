@@ -151,7 +151,7 @@ export default function EnquiryForm() {
           <input id="c-guests" name="guests" placeholder="e.g. 2 adults" />
         </div>
         <div className="field">
-          <label htmlFor="c-length">Expected length of stay</label>
+          <label htmlFor="c-length">Length of stay</label>
           <select id="c-length" name="stayLength" defaultValue="">
             <option value="">Not sure yet</option>
             {STAY_LENGTHS.map((l) => (
@@ -161,7 +161,7 @@ export default function EnquiryForm() {
         </div>
       </div>
       <div className="field">
-        <label htmlFor="c-msg">Additional requirements or message</label>
+        <label htmlFor="c-msg">Your message</label>
         <textarea id="c-msg" name="message" rows={4} />
       </div>
       <div className="consent" style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>

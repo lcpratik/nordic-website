@@ -67,9 +67,9 @@ export default function StayPage() {
         </div>
         <div className="grid-3" style={{ gap: 36 }}>
           {[
-            ["01", "Plan Your Stay", "Explore our accommodation and contact Nordic with your requirements."],
-            ["02", "Prepare for Arrival", "Receive confirmed arrival details and relevant instructions before your stay."],
-            ["03", "Settle In", "Arrive and enjoy your accommodation in Kathmandu."],
+            ["01", "Plan Your Stay", "Look at our rooms and apartments, then send us your dates."],
+            ["02", "Before You Arrive", "We will send you everything you need to know before your stay."],
+            ["03", "Settle In", "Arrive, settle in and enjoy Kathmandu."],
           ].map(([n, title, text]) => (
             <div key={n} className="stack reveal" style={{ gap: 10, borderTop: "1px solid var(--ink)", paddingTop: 24 }}>
               <p className="kicker">{n}</p>
@@ -119,7 +119,7 @@ export default function StayPage() {
               <p className="kicker">Look inside</p>
               <h2 className="h2">Walk through the house</h2>
             </div>
-            <p className="small" style={{ margin: 0 }}>Virtual tours open with the house.</p>
+            <p className="small" style={{ margin: 0 }}>Virtual tours will be ready when we open.</p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
             {["Entrance", "Rooms", "Apartments", "Common Spaces"].map((name, i) => (

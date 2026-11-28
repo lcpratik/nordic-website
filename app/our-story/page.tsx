@@ -20,7 +20,7 @@ export default function OurStoryPage() {
 
       <Intro
         kicker="Our Story"
-        title="Our Story and Ethos"
+        title="How Nordic began"
         subtitle="A Nordic idea, at home in Kathmandu"
       >
         Nordic Rooms and Apartments began with a simple wish: a calm, honest place to stay in the heart of Thamel. Here is what
@@ -35,8 +35,8 @@ export default function OurStoryPage() {
             Clean lines, natural wood and soft light.
           </p>
           <p className="body">
-            We brought that idea to Thamel, the liveliest corner of Kathmandu. Outside, the city never stops. Inside, you can
-            finally breathe. That balance is what Nordic is about.
+            We brought that idea to Thamel, the liveliest corner of Kathmandu. Outside, the city never stops. Inside, it is calm
+            and quiet. That balance is what Nordic is about.
           </p>
         </div>
       </section>

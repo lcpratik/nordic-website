@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 // TODO: replace "A short walk" / "A short ride" with real times once the address is final.
 const nearby: [string, string, string][] = [
-  ["Garden of Dreams", "A restored neoclassical garden", "A short walk"],
+  ["Garden of Dreams", "A peaceful old garden", "A short walk"],
   ["Kathmandu Durbar Square", "The old royal palace square", "A short walk"],
   ["Asan Bazaar", "A busy old market", "A short walk"],
   ["Swayambhunath", "A hilltop stupa", "A short ride"],
@@ -97,7 +97,7 @@ export default function ThamelPage() {
         <div className="container section split" style={{ alignItems: "start" }}>
           <div className="stack reveal">
             <p className="kicker">Nearby</p>
-            <h2 className="h2">Kathmandu is waiting</h2>
+            <h2 className="h2">Places to visit</h2>
             <p className="body">From Thamel, the city’s best known places are a walk or a short ride away.</p>
             <div style={{ marginTop: 12 }}>
               <MapEmbed height={300} />
@@ -120,7 +120,7 @@ export default function ThamelPage() {
       <section className="container section" style={{ paddingBottom: 0 }}>
         <div className="stack center reveal" style={{ gap: 14 }}>
           <p className="kicker">Before you arrive</p>
-          <h2 className="h2">Getting here, and getting started</h2>
+          <h2 className="h2">Getting here</h2>
         </div>
       </section>
 
