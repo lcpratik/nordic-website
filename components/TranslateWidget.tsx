@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const languages = [
   ["ar", "Arabic"], ["bn", "Bengali"], ["bg", "Bulgarian"], ["my", "Burmese"], ["zh-CN", "Chinese (Simplified)"],
@@ -14,6 +14,9 @@ const languages = [
   ["es", "Spanish"], ["sw", "Swahili"], ["sv", "Swedish"], ["tl", "Tagalog"], ["ta", "Tamil"], ["te", "Telugu"],
   ["th", "Thai"], ["tr", "Turkish"], ["uk", "Ukrainian"], ["ur", "Urdu"], ["uz", "Uzbek"], ["vi", "Vietnamese"],
 ] as const;
+
+// Shown first in the menu: the languages most visitors to Thamel read.
+const favouriteCodes = ["en", "ne", "hi", "zh-CN", "ja", "ko", "fr", "de", "es"];
 
 type OriginalText = { node: Text; original: string };
 const cachePrefix = "nordic-translation-v1:";
@@ -34,13 +37,13 @@ export default function TranslateWidget() {
   const pickerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   // Menu: focus the search on open, close on outside click or Escape, keep the highlighted language in view.
   useEffect(() => {
     if (!open) return;
     setQuery("");
-    setActive(Math.max(0, availableLanguages.findIndex(([code]) => code === selectedLanguage.current)));
+    setActive(0);
     searchRef.current?.focus();
     const onPointer = (event: PointerEvent) => {
       if (!pickerRef.current?.contains(event.target as Node)) setOpen(false);
@@ -226,9 +229,45 @@ export default function TranslateWidget() {
     setOpen(false);
     buttonRef.current?.focus();
   };
+
+  // Each language in its own words (日本語, नेपाली, Français), from the browser's own list of names.
+  const native = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const [code, name] of availableLanguages) {
+      let own = name;
+      try {
+        own = new Intl.DisplayNames([code], { type: "language" }).of(code) ?? name;
+      } catch { /* Unknown to this browser: keep the English name. */ }
+      names.set(code, own.charAt(0).toLocaleUpperCase(code) + own.slice(1));
+    }
+    return names;
+  }, [availableLanguages]);
+  const ownName = (code: string, name: string) => native.get(code) ?? name;
+
   const currentName = availableLanguages.find(([code]) => code === language)?.[1] ?? "English";
   const search = query.trim().toLowerCase();
-  const shown = search ? availableLanguages.filter(([, name]) => name.toLowerCase().includes(search)) : availableLanguages;
+  const all = search
+    ? availableLanguages.filter(([code, name]) =>
+        name.toLowerCase().includes(search) || ownName(code, name).toLowerCase().includes(search) || code.toLowerCase() === search)
+    : availableLanguages;
+  const favourites = search ? [] : favouriteCodes
+    .map((code) => availableLanguages.find(([c]) => c === code))
+    .filter((entry): entry is readonly [string, string] => !!entry);
+  const shown = [...favourites, ...all];
+
+  const option = ([code, name]: readonly [string, string], index: number) => (
+    <li
+      key={`${index < favourites.length ? "fav" : "all"}-${code}`}
+      role="option"
+      aria-selected={code === language}
+      className={`language-option${index === active ? " is-active" : ""}`}
+      onMouseEnter={() => setActive(index)}
+      onClick={() => choose(code)}
+    >
+      <span className="language-own" lang={code}>{ownName(code, name)}</span>
+      {ownName(code, name) !== name && <span className="language-english">{name}</span>}
+    </li>
+  );
 
   return (
     <div data-translate-ignore className="language-picker" ref={pickerRef}>
@@ -241,16 +280,18 @@ export default function TranslateWidget() {
         aria-label={`Language: ${currentName}. Change language`}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="language-current">{currentName}</span>
+        <span className="language-current" lang={language}>{ownName(language, currentName)}</span>
       </button>
       {open && (
         <div className="language-menu" data-lenis-prevent>
           <input
             ref={searchRef}
             className="language-search"
-            type="search"
-            placeholder="Search languages"
-            aria-label="Search languages"
+            type="text"
+            placeholder="Find a language"
+            aria-label="Find a language"
+            autoComplete="off"
+            spellCheck={false}
             value={query}
             onChange={(event) => { setQuery(event.target.value); setActive(0); }}
             onKeyDown={(event) => {
@@ -259,21 +300,21 @@ export default function TranslateWidget() {
               else if (event.key === "Enter" && shown[active]) { event.preventDefault(); choose(shown[active][0]); }
             }}
           />
-          <ul className="language-list" role="listbox" aria-label="Languages" ref={listRef}>
-            {shown.map(([code, name], index) => (
-              <li
-                key={code}
-                role="option"
-                aria-selected={code === language}
-                className={`language-option${index === active ? " is-active" : ""}`}
-                onMouseEnter={() => setActive(index)}
-                onClick={() => choose(code)}
-              >
-                {name}
-              </li>
-            ))}
-            {!shown.length && <li className="language-empty">No language found</li>}
-          </ul>
+          <div className="language-scroll" ref={listRef}>
+            {favourites.length > 0 && (
+              <>
+                <p className="language-group">Often chosen</p>
+                <ul className="language-list" role="listbox" aria-label="Often chosen languages">
+                  {favourites.map((entry, i) => option(entry, i))}
+                </ul>
+                <p className="language-group">All languages</p>
+              </>
+            )}
+            <ul className="language-list" role="listbox" aria-label="All languages">
+              {all.map((entry, i) => option(entry, favourites.length + i))}
+              {!all.length && <li className="language-empty">No language by that name</li>}
+            </ul>
+          </div>
         </div>
       )}
       {message && <span className="language-status" role="status">{message}</span>}
